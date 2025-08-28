@@ -16,6 +16,7 @@ def main():
                 return
         screen.fill(("black"))
         jugador.draw(screen)
+        jugador.update(dt)
         pygame.display.flip()
         dt= (fps.tick(60)) / 1000
         
