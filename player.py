@@ -34,9 +34,27 @@ class Player (CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
     pass
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt
     pass
+
+    def shoot(self):
+        shot = Bullet(self.position.x, self.position.y, SHOT_RADIUS)
+        shot_velocity = pygame.Vector2(0, 1)
+        shot_velocity = shot_velocity.rotate(self.rotation)
+        shot.velocity = shot_velocity * PLAYER_SHOOT_SPEED
+
+class Bullet(CircleShape):
+    def __init__(self, x, y, radius):
+        super().__init__(x, y, radius)
+
+    def draw(self, screen):
+        pygame.draw.circle(screen, "white", self.position, self.radius, 2)
+
+    def update(self, dt):
+        self.position += self.velocity * dt
