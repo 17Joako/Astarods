@@ -38,6 +38,7 @@ def main():
         for asteroid in asteroids:
             if player.collisioning(asteroid):
                 print("Game Over!")
+                event.type = pygame.QUIT
 
         screen.fill("black")
 

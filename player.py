@@ -2,9 +2,10 @@ from circleshape import CircleShape
 from constants import *
 import pygame
 class Player (CircleShape):
-    def __init__(self, x, y):
+    def __init__(self, x, y, timer = 0):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
+        self.timer = timer
     pass
 
     def triangle(self):
@@ -25,6 +26,8 @@ class Player (CircleShape):
     pass
 
     def update(self, dt):
+        if self.timer > 0:
+            self.timer -= dt
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a]:
             self.rotate(-dt)
@@ -44,10 +47,12 @@ class Player (CircleShape):
     pass
 
     def shoot(self):
-        shot = Bullet(self.position.x, self.position.y, SHOT_RADIUS)
-        shot_velocity = pygame.Vector2(0, 1)
-        shot_velocity = shot_velocity.rotate(self.rotation)
-        shot.velocity = shot_velocity * PLAYER_SHOOT_SPEED
+        if self.timer <= 0:
+            shot = Bullet(self.position.x, self.position.y, SHOT_RADIUS)
+            shot_velocity = pygame.Vector2(0, 1)
+            shot_velocity = shot_velocity.rotate(self.rotation)
+            shot.velocity = shot_velocity * PLAYER_SHOOT_SPEED
+            self.timer += PLAYER_SHOOT_COOLDOWN
 
 class Bullet(CircleShape):
     def __init__(self, x, y, radius):
